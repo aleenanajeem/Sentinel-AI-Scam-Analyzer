@@ -3,14 +3,16 @@ Sentinel AI — Scam & Phishing Analyzer
 An AI-powered security analyzer that detects potential phishing, scams, and social engineering patterns in suspicious messages.
 
 <p align="center">
-
-<strong>Python · Flask · Google Gemini · HTML · CSS · JavaScript</strong>
-
+  <strong>Python · Flask · Google Gemini · HTML · CSS · JavaScript</strong>
 </p>
 
 Live Demo
 
-Try Sentinel AI: Launch Web Application
+Try Sentinel AI — Launch Web Application
+
+https://sentinel-ai-scam-analyzer.onrender.com
+
+Note: The application is hosted on Render's free tier. After a period of inactivity, the service may take 50 seconds or more to respond while starting up.
 
 Project Overview
 
@@ -75,6 +77,10 @@ Dashboard interactions
 JSON
 
 Test dataset and evaluation results
+
+Gunicorn
+
+Production WSGI server
 
 Application Workflow
 
@@ -142,26 +148,26 @@ Sentinel-AI-Scam-Analyzer/
 
 Run Locally
 
-1. Clone the repository
+1. Clone the Repository
 
-git clone YOUR_GITHUB_REPOSITORY_LINK
-cd AI-Scam-Analyzer
+git clone https://github.com/aleenanajeem/Sentinel-AI-Scam-Analyzer.git
+cd Sentinel-AI-Scam-Analyzer
 
-2. Install dependencies
+2. Install Dependencies
 
 pip install -r requirements.txt
 
-3. Configure the Gemini API key
+3. Configure the Gemini API Key
 
-Create a .env file in the project root:
+Create a .env file in the project root directory:
 
 GEMINI_API_KEY=your_api_key_here
 
 Obtain an API key through Google AI Studio.
 
-Never upload .env or expose your API key in GitHub.
+Never upload the .env file or expose your API key on GitHub.
 
-4. Start the application
+4. Start the Application
 
 py app.py
 
@@ -187,8 +193,14 @@ Responsible Use
 
 Do not submit passwords, OTPs, banking credentials, confidential business information, or other sensitive personal data.
 
+Always independently verify suspicious messages through trusted communication channels before taking action.
+
 Project Purpose
 
 This project demonstrates the practical application of Generative AI, backend web development, rule-based security detection, and cybersecurity awareness through an interactive web application.
 
-Developed as an educational portfolio project.  
+Developed as an educational portfolio project.
+
+Author: Aleena N
+
+Repository: https://github.com/aleenanajeem/Sentinel-AI-Scam-Analyzer
