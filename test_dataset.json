@@ -1,0 +1,215 @@
+[
+  {
+    "id": 1,
+    "category": "Bank Phishing",
+    "label": "Likely Phishing",
+    "message_type": "Email",
+    "message": "Your bank account will be suspended immediately. Verify your identity by entering your password and OTP at http://secure-bank-login.example.com/verify."
+  },
+  {
+    "id": 2,
+    "category": "Appointment Reminder",
+    "label": "No Known Threat Found",
+    "message_type": "SMS / Text Message",
+    "message": "Hello Aleena, your appointment at City Dental Clinic is confirmed for 26 December at 10:30 AM. Contact reception using the number on your appointment card if you need to reschedule."
+  },
+  {
+    "id": 3,
+    "category": "Order Confirmation",
+    "label": "No Known Threat Found",
+    "message_type": "Email",
+    "message": "Your online order has been confirmed. Order ID ORD-582941. Estimated delivery 28 December. You will receive another notification when your package is dispatched."
+  },
+  {
+    "id": 4,
+    "category": "Job Fee Scam",
+    "label": "Likely Phishing",
+    "message_type": "Job Offer",
+    "message": "Earn ₹8,000 per day working 1 hour from home. Pay a refundable registration fee of ₹1,500 immediately and send your Aadhaar details to secure your position."
+  },
+  {
+    "id": 5,
+    "category": "Investment Scam",
+    "label": "Likely Phishing",
+    "message_type": "WhatsApp Message",
+    "message": "I invested ₹5,000 in a private investment group and received ₹15,000 in returns within three days. I can connect you with the investment manager."
+  },
+  {
+    "id": 6,
+    "category": "Legitimate Bank Alert",
+    "label": "No Known Threat Found",
+    "message_type": "SMS / Text Message",
+    "message": "A transaction of ₹2,450 was made using your bank account. If you do not recognize it, contact your bank using the official customer care number printed on your debit card. Never share your PIN or OTP."
+  },
+  {
+    "id": 7,
+    
+    "category": "Delivery Fee Scam",
+    "label": "Likely Phishing",
+    "message_type": "SMS / Text Message",
+    "message": "Your package delivery failed due to an incomplete address. Pay ₹25 redelivery charges and confirm your details at http://parcel-redelivery.example.com/update today or your package will be returned."
+  }
+,
+  {
+    "id": 8,
+    "category": "Fake Lottery Scam",
+    "label": "Likely Phishing",
+    "message_type": "Email",
+    "message": "Congratulations! Your email has been selected to receive a ₹5,00,000 lottery prize. Pay a processing fee of ₹2,000 and provide your bank account details to claim your reward."
+  },
+  {
+    "id": 9,
+    "category": "Password Reset Phishing",
+    "label": "Likely Phishing",
+    "message_type": "Email",
+    "message": "We detected suspicious activity on your account. Reset your password immediately using this link http://account-security.example.com/reset or your account will be permanently disabled."
+  },
+  {
+    "id": 10,
+    "category": "Fake Customer Support",
+    "label": "Likely Phishing",
+    "message_type": "WhatsApp Message",
+    "message": "Hello, I am from your bank's security department. Your account is under investigation. Send your debit card number, PIN, and OTP here so I can resolve the issue."
+  },
+  {
+    "id": 11,
+    "category": "Fake Work From Home Offer",
+    "label": "Likely Phishing",
+    "message_type": "Job Offer",
+    "message": "We offer a guaranteed salary of ₹50,000 per month for simple online work. No interview required. Pay ₹999 for training materials today to activate your employee account."
+  },
+  {
+    "id": 12,
+    "category": "Fake KYC Update",
+    "label": "Likely Phishing",
+    "message_type": "SMS / Text Message",
+    "message": "Your bank KYC will expire today. Your account services will be blocked unless you update your details immediately at http://bank-kyc-update.example.com."
+  },
+  {
+    "id": 13,
+    "category": "Fake Social Media Prize",
+    "label": "Likely Phishing",
+    "message_type": "WhatsApp Message",
+    "message": "You have won a new smartphone in our online giveaway. Send your full name, address, and payment details to this account to arrange delivery. Offer expires in one hour."
+  },
+  {
+    "id": 14,
+    "category": "Fake Refund Scam",
+    "label": "Likely Phishing",
+    "message_type": "SMS / Text Message",
+    "message": "Your electricity bill refund of ₹3,750 is pending. Click http://electricity-refund.example.com and enter your bank login and OTP to receive the refund immediately."
+  },
+  {
+    "id": 15,
+    "category": "Fake Tech Support",
+    "label": "Likely Phishing",
+    "message_type": "Email",
+    "message": "Your computer has been infected with a critical virus. Call this support number immediately and install our remote access software to prevent your files from being deleted."
+  },
+  {
+    "id": 16,
+    "category": "Fake Scholarship",
+    "label": "Likely Phishing",
+    "message_type": "Email",
+    "message": "You have been selected for a government student scholarship of ₹75,000. Pay a refundable verification fee and upload your Aadhaar, bank details, and password to confirm eligibility."
+  },
+  {
+    "id": 17,
+    "category": "Fake Account Recovery",
+    "label": "Likely Phishing",
+    "message_type": "WhatsApp Message",
+    "message": "I can recover your blocked social media account within 10 minutes. Send me your username, password, and the verification OTP you receive. I guarantee account recovery."
+  },
+  {
+    "id": 18,
+    "category": "Suspicious Cryptocurrency Offer",
+    "label": "Likely Phishing",
+    "message_type": "WhatsApp Message",
+    "message": "Our private crypto trading group doubles your money in 24 hours. Transfer ₹10,000 to our manager now and receive ₹20,000 tomorrow. Limited slots available."
+  },
+  {
+    "id": 19,
+    "category": "Normal School Notice",
+    "label": "No Known Threat Found",
+    "message_type": "Email",
+    "message": "The college will remain closed on Monday due to a scheduled maintenance activity. Regular classes will resume on Tuesday. Please check the official notice board for updates."
+  },
+  {
+    "id": 20,
+    "category": "Normal Payment Receipt",
+    "label": "No Known Threat Found",
+    "message_type": "SMS / Text Message",
+    "message": "Payment of ₹850 received successfully. Transaction reference TXN784512. Thank you for using our service."
+  },
+  {
+    "id": 21,
+    "category": "Normal Delivery Update",
+    "label": "No Known Threat Found",
+    "message_type": "SMS / Text Message",
+    "message": "Your parcel has been dispatched and is expected to arrive tomorrow. You can check the delivery status using the tracking number provided in your order confirmation."
+  },
+  {
+    "id": 22,
+    "category": "Normal Interview Invitation",
+    "label": "No Known Threat Found",
+    "message_type": "Job Offer",
+    "message": "Thank you for applying for the Software Intern position. We would like to invite you for an online interview on 29 December at 11 AM. Please reply to confirm your availability."
+  },
+  {
+    "id": 23,
+    "category": "Normal Bank Transaction Alert",
+    "label": "No Known Threat Found",
+    "message_type": "SMS / Text Message",
+    "message": "₹1,200 has been debited from your account for a purchase. If you made this transaction, no action is required. For assistance, use your bank's official website or branch."
+  },
+  {
+    "id": 24,
+    "category": "Normal Password Reminder",
+    "label": "No Known Threat Found",
+    "message_type": "Email",
+    "message": "This is a reminder to review your account security settings periodically. You can change your password by visiting the official website directly. We will never ask you to share your password or OTP by email."
+  },
+  {
+    "id": 25,
+    "category": "Normal Event Registration",
+    "label": "No Known Threat Found",
+    "message_type": "Email",
+    "message": "Your registration for the college technology seminar is confirmed. The event starts at 9 AM on 5 January. Please bring your student ID and registration confirmation."
+  },
+  {
+    "id": 26,
+    "category": "Normal Subscription Renewal",
+    "label": "No Known Threat Found",
+    "message_type": "Email",
+    "message": "Your monthly subscription will renew on 30 December according to your current plan. You can review your billing details and manage your subscription through the official application."
+  },
+  {
+    "id": 27,
+    "category": "Normal Appointment Reminder",
+    "label": "No Known Threat Found",
+    "message_type": "SMS / Text Message",
+    "message": "Reminder: Your medical appointment is scheduled for tomorrow at 4 PM. Please arrive 10 minutes early. Contact the clinic reception if you need to change your appointment."
+  },
+  {
+    "id": 28,
+    "category": "Normal Job Application Update",
+    "label": "No Known Threat Found",
+    "message_type": "Email",
+    "message": "Thank you for applying to our graduate trainee program. Your application has been received and is currently under review. We will contact shortlisted candidates with further details."
+  },
+  {
+    "id": 29,
+    "category": "Normal Order Dispatch",
+    "label": "No Known Threat Found",
+    "message_type": "Email",
+    "message": "Your order has been shipped. The tracking number is TRK582104. Please use the tracking information available in your order history to follow the shipment."
+  },
+  {
+    "id": 30,
+    "category": "Normal Service Notification",
+    "label": "No Known Threat Found",
+    "message_type": "SMS / Text Message",
+    "message": "We will be performing scheduled maintenance on our online service between 1 AM and 3 AM tonight. Some features may be temporarily unavailable during this period."
+  }
+
+]

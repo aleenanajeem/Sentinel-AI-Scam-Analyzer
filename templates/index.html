@@ -1,0 +1,994 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentinel AI | Scam Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102544;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .status {
+            font-size: 13px;
+            color: #bfdbfe;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            color: #102544;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 25px rgba(15, 23, 42, 0.05);
+        }
+
+        .card h2 {
+            color: #102544;
+            font-size: 22px;
+            margin-top: 0;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            color: #334155;
+            font-size: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            line-height: 1.6;
+        }
+
+        textarea:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 15px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .loading-box {
+            padding: 20px;
+            text-align: center;
+            color: #1d4ed8;
+            background: #eff6ff;
+            border-radius: 10px;
+        }
+
+        .error-box {
+            padding: 18px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 10px;
+            color: #be123c;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .summary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .summary-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #102544;
+            margin: 0;
+        }
+
+        .summary-description {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .risk-badge {
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .risk-warning {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .risk-clear {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .risk-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .findings-card,
+        .ai-card,
+        .actions-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #102544;
+            margin: 0 0 8px;
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .finding {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .finding:last-child {
+            border-bottom: none;
+        }
+
+        .finding-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #fff7ed;
+            color: #c2410c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .finding-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .finding-subtitle {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        details {
+            margin-top: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px;
+            cursor: pointer;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .details-content {
+            padding: 18px;
+        }
+
+        .indicator-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .indicator-item:last-child {
+            border-bottom: none;
+        }
+
+        .ai-label {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .ai-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #475569;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .actions-card {
+            background: #f8fafc;
+        }
+
+        .notice {
+            margin-top: 25px;
+            padding: 16px;
+            background: #f8fafc;
+            border-left: 4px solid #64748b;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .status {
+                font-size: 10px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 15px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .summary-card,
+            .findings-card,
+            .ai-card,
+            .actions-card {
+                padding: 18px;
+            }
+
+            .summary-title {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            Sentinel <span>AI</span>
+        </div>
+
+        <div class="status">
+            AI-Powered Security Analysis
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="hero">
+            <h1>AI Scam & Phishing Analyzer</h1>
+
+            <p>
+                Analyze suspicious emails, messages, and job offers
+                using security rules and AI-powered contextual analysis.
+            </p>
+        </div>
+
+        <div class="card">
+
+            <h2>Analyze a Suspicious Message</h2>
+
+            <p class="description">
+                Submit a message to examine potential security risks
+                and identify suspicious patterns.
+            </p>
+
+            <label for="messageType">Message Type</label>
+
+            <select id="messageType">
+                <option value="Email">Email</option>
+                <option value="SMS">SMS / Text Message</option>
+                <option value="WhatsApp">WhatsApp Message</option>
+                <option value="Job Offer">Job Offer</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="message">Message Content</label>
+
+            <textarea
+                id="message"
+                placeholder="Paste the suspicious message here..."
+            ></textarea>
+
+            <button id="analyzeButton" onclick="analyzeMessage()">
+                Analyze Message
+            </button>
+
+            <div id="result"></div>
+
+            <div class="notice">
+                <strong>Security Notice:</strong>
+                Sentinel AI is a prototype security analysis tool.
+                It cannot guarantee that a message is safe or malicious.
+                AI analysis may contain errors.
+                Do not submit real passwords, OTPs, banking details,
+                or confidential information.
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Sentinel AI | Intelligent Threat Analysis
+    </footer>
+
+    <script>
+
+async function analyzeMessage() {
+
+    const message = document.getElementById("message").value;
+    const messageType = document.getElementById("messageType").value;
+    const result = document.getElementById("result");
+    const button = document.getElementById("analyzeButton");
+
+    if (message.trim() === "") {
+
+        result.style.display = "block";
+        result.innerHTML = "";
+
+        const error = document.createElement("div");
+        error.className = "error-box";
+        error.textContent = "Please enter a message before analyzing.";
+
+        result.appendChild(error);
+        return;
+    }
+
+    result.style.display = "block";
+    result.innerHTML = "";
+
+    const loading = document.createElement("div");
+    loading.className = "loading-box";
+    loading.textContent = "Analyzing message with Sentinel AI...";
+
+    result.appendChild(loading);
+
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+
+    try {
+
+        const response = await fetch("/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message,
+                message_type: messageType
+            })
+        });
+
+        const data = await response.json();
+
+        result.innerHTML = "";
+
+        if (!response.ok || data.status === "error") {
+
+            const error = document.createElement("div");
+            error.className = "error-box";
+            error.textContent = data.message || "Analysis failed.";
+
+            result.appendChild(error);
+            return;
+        }
+
+        const indicators = data.indicators || [];
+        const analysis = data.ai_analysis || "";
+
+        // ==========================================
+        // PARSE AI SECTIONS - NUMBERED OR UNNUMBERED
+        // ==========================================
+
+        function extractSections(text) {
+
+            const sections = {};
+
+            const sectionNames = [
+                "OVERALL ASSESSMENT",
+                "SEVERITY",
+                "EVIDENCE",
+                "SOCIAL ENGINEERING",
+                "SENSITIVE INFORMATION AND ACTIONS",
+                "URL VERIFICATION",
+                "RECOMMENDED ACTIONS",
+                "LIMITATIONS"
+            ];
+
+            const normalizedText = text.replace(/\r/g, "");
+
+            const headingPattern =
+                /^\s*(?:\d+\.\s*)?(OVERALL ASSESSMENT|SEVERITY|EVIDENCE|SOCIAL ENGINEERING|SENSITIVE INFORMATION AND ACTIONS|URL VERIFICATION|RECOMMENDED ACTIONS|LIMITATIONS)\s*:?\s*$/gim;
+
+            const headings = [];
+            let match;
+
+            while ((match = headingPattern.exec(normalizedText)) !== null) {
+
+                headings.push({
+                    name: match[1].toUpperCase().trim(),
+                    start: match.index,
+                    contentStart: headingPattern.lastIndex
+                });
+            }
+
+            headings.forEach(function(heading, index) {
+
+                const end = index + 1 < headings.length
+                    ? headings[index + 1].start
+                    : normalizedText.length;
+
+                sections[heading.name] = normalizedText
+                    .substring(heading.contentStart, end)
+                    .trim();
+            });
+
+            return sections;
+        }
+
+        const sections = extractSections(analysis);
+
+        // ==========================================
+        // HELPER
+        // ==========================================
+
+        function createElement(tag, className, text) {
+
+            const element = document.createElement(tag);
+
+            if (className) {
+                element.className = className;
+            }
+
+            if (text !== undefined) {
+                element.textContent = text;
+            }
+
+            return element;
+        }
+
+        // ==========================================
+        // VERDICT
+        // ==========================================
+
+        const verdictSection = sections["OVERALL ASSESSMENT"] || "";
+
+        let verdict = "Inconclusive";
+
+        if (/Likely Phishing/i.test(verdictSection)) {
+            verdict = "Likely Phishing";
+        } else if (/No Known Threat Found/i.test(verdictSection)) {
+            verdict = "No Known Threat Found";
+        } else if (/Suspicious/i.test(verdictSection)) {
+            verdict = "Suspicious";
+        }
+
+        const summaryCard = createElement("div", "summary-card");
+        const summaryTop = createElement("div", "summary-top");
+        const summaryInfo = createElement("div");
+
+        summaryInfo.appendChild(createElement(
+            "div",
+            "summary-label",
+            "SENTINEL AI | THREAT ASSESSMENT"
+        ));
+
+        summaryInfo.appendChild(createElement(
+            "h2",
+            "summary-title",
+            verdict
+        ));
+
+        summaryInfo.appendChild(createElement(
+            "div",
+            "summary-description",
+            verdictSection.replace(
+                /^(Likely Phishing|Suspicious|Inconclusive|No Known Threat Found)\s*/i,
+                ""
+            ).trim() || "Review the evidence and limitations below."
+        ));
+
+        const badge = createElement("span", "risk-badge", verdict);
+
+        if (verdict === "Likely Phishing") {
+            badge.classList.add("risk-danger");
+        } else if (verdict === "Suspicious") {
+            badge.classList.add("risk-warning");
+        } else {
+            badge.classList.add("risk-clear");
+        }
+
+        summaryTop.appendChild(summaryInfo);
+        summaryTop.appendChild(badge);
+        summaryCard.appendChild(summaryTop);
+
+        result.appendChild(summaryCard);
+
+        // ==========================================
+        // SEVERITY
+        // ==========================================
+
+        const severitySection = sections["SEVERITY"] || "";
+
+        let severity = "Undetermined";
+
+        if (/Critical/i.test(severitySection)) {
+            severity = "Critical";
+        } else if (/High/i.test(severitySection)) {
+            severity = "High";
+        } else if (/Medium/i.test(severitySection)) {
+            severity = "Medium";
+        } else if (/Low/i.test(severitySection)) {
+            severity = "Low";
+        }
+
+        const severityCard = createElement("div", "summary-card");
+
+        severityCard.appendChild(createElement(
+            "h3",
+            "section-heading",
+            "Estimated Risk Severity"
+        ));
+
+        const severityBadge = createElement(
+            "span",
+            "risk-badge",
+            severity
+        );
+
+        if (severity === "Critical" || severity === "High") {
+            severityBadge.classList.add("risk-danger");
+        } else if (severity === "Medium") {
+            severityBadge.classList.add("risk-warning");
+        } else {
+            severityBadge.classList.add("risk-clear");
+        }
+
+        severityCard.appendChild(severityBadge);
+
+        severityCard.appendChild(createElement(
+            "div",
+            "summary-description",
+            severitySection.replace(
+                /^(Critical|High|Medium|Low|Undetermined)\s*/i,
+                ""
+            ).trim() || "Severity could not be determined."
+        ));
+
+        result.appendChild(severityCard);
+
+        // ==========================================
+        // RULE-BASED FINDINGS
+        // ==========================================
+
+        const findingsCard = createElement("div", "findings-card");
+
+        findingsCard.appendChild(createElement(
+            "h3",
+            "section-heading",
+            "Rule-Based Security Findings"
+        ));
+
+        findingsCard.appendChild(createElement(
+            "div",
+            "section-description",
+            indicators.length +
+            " rule-based indicator(s) identified. These are warning patterns, not confirmed threats."
+        ));
+
+        const categories = {
+            "Social Engineering": [],
+            "Suspicious Verification": [],
+            "Link Security": [],
+            "Other Indicators": []
+        };
+
+        indicators.forEach(function(indicator) {
+
+            if (
+                indicator.includes("Social Engineering:")
+            ) {
+                categories["Social Engineering"].push(indicator);
+
+            } else if (
+                indicator.includes("Suspicious Verification:") ||
+                indicator.includes("Sensitive Information:")
+            ) {
+                categories["Suspicious Verification"].push(indicator);
+
+            } else if (
+                indicator.includes("Link Security:")
+            ) {
+                categories["Link Security"].push(indicator);
+
+            } else {
+                categories["Other Indicators"].push(indicator);
+            }
+        });
+
+        Object.entries(categories).forEach(function(entry) {
+
+            const categoryName = entry[0];
+            const categoryIndicators = entry[1];
+
+            if (categoryIndicators.length === 0) {
+                return;
+            }
+
+            const finding = createElement("div", "finding");
+
+            finding.appendChild(createElement(
+                "div",
+                "finding-icon",
+                "!"
+            ));
+
+            const textContainer = createElement("div");
+
+            textContainer.appendChild(createElement(
+                "div",
+                "finding-title",
+                categoryName
+            ));
+
+            textContainer.appendChild(createElement(
+                "div",
+                "finding-subtitle",
+                categoryIndicators.length +
+                " indicator(s) detected."
+            ));
+
+            finding.appendChild(textContainer);
+
+            findingsCard.appendChild(finding);
+        });
+
+        // ==========================================
+        // TECHNICAL EVIDENCE
+        // ==========================================
+
+        const details = createElement("details");
+
+        details.appendChild(createElement(
+            "summary",
+            "",
+            "View Technical Evidence"
+        ));
+
+        const detailsContent = createElement(
+            "div",
+            "details-content"
+        );
+
+        indicators.forEach(function(indicator) {
+
+            detailsContent.appendChild(createElement(
+                "div",
+                "indicator-item",
+                indicator
+            ));
+        });
+
+        if (indicators.length === 0) {
+
+            detailsContent.appendChild(createElement(
+                "div",
+                "indicator-item",
+                "No rule-based indicators detected. This does not prove safety."
+            ));
+        }
+
+        details.appendChild(detailsContent);
+        findingsCard.appendChild(details);
+
+        result.appendChild(findingsCard);
+
+        // ==========================================
+        // AI ANALYSIS SECTIONS
+        // ==========================================
+
+        const aiCard = createElement("div", "ai-card");
+
+        aiCard.appendChild(createElement(
+            "div",
+            "ai-label",
+            "GEMINI AI ANALYSIS"
+        ));
+
+        aiCard.appendChild(createElement(
+            "h3",
+            "section-heading",
+            "Contextual Security Analysis"
+        ));
+
+        const aiSections = [
+            "EVIDENCE",
+            "SOCIAL ENGINEERING",
+            "SENSITIVE INFORMATION AND ACTIONS",
+            "LIMITATIONS"
+        ];
+
+        aiSections.forEach(function(sectionName) {
+
+            const content = sections[sectionName];
+
+            if (!content) {
+                return;
+            }
+
+            const section = createElement("div", "finding");
+            const textContainer = createElement("div");
+
+            textContainer.appendChild(createElement(
+                "div",
+                "finding-title",
+                sectionName
+            ));
+
+            textContainer.appendChild(createElement(
+                "div",
+                "ai-text",
+                content
+            ));
+
+            section.appendChild(textContainer);
+            aiCard.appendChild(section);
+        });
+
+        result.appendChild(aiCard);
+
+        // ==========================================
+        // URL VERIFICATION
+        // ==========================================
+
+        const urlCard = createElement("div", "ai-card");
+
+        urlCard.appendChild(createElement(
+            "h3",
+            "section-heading",
+            "URL Verification Status"
+        ));
+
+        urlCard.appendChild(createElement(
+            "div",
+            "ai-text",
+            sections["URL VERIFICATION"] ||
+            "No URL verification details were provided by the AI."
+        ));
+
+        result.appendChild(urlCard);
+
+        // ==========================================
+        // RECOMMENDED ACTIONS
+        // ==========================================
+
+        const actionsCard = createElement(
+            "div",
+            "actions-card"
+        );
+
+        actionsCard.appendChild(createElement(
+            "h3",
+            "section-heading",
+            "Recommended Safety Actions"
+        ));
+
+        actionsCard.appendChild(createElement(
+            "div",
+            "ai-text",
+            sections["RECOMMENDED ACTIONS"] ||
+            "Do not share sensitive information. Verify the sender through independently obtained official channels."
+        ));
+
+        result.appendChild(actionsCard);
+
+        // ==========================================
+        // DISCLAIMER
+        // ==========================================
+
+        const notice = createElement("div", "notice");
+
+        notice.textContent =
+            "Sentinel AI is a prototype security analysis tool. " +
+            "Its verdict and severity are AI-generated risk assessments, " +
+            "not proof of malicious activity. AI may make mistakes. " +
+            "No message is guaranteed safe. Do not submit real passwords, " +
+            "OTPs, banking details, or confidential information.";
+
+        result.appendChild(notice);
+
+    } catch (error) {
+
+        result.innerHTML = "";
+
+        const errorBox = createElement(
+            "div",
+            "error-box",
+            "Unable to connect to the analyzer. Please check whether Flask is running."
+        );
+
+        result.appendChild(errorBox);
+
+        console.error(error);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Analyze Message";
+    }
+}
+
+    </script>
+
+</body>
+
+</html>

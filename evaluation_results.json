@@ -1,0 +1,242 @@
+[
+    {
+        "id": 1,
+        "category": "Bank Phishing",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 2,
+        "category": "Appointment Reminder",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 3,
+        "category": "Order Confirmation",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 4,
+        "category": "Job Fee Scam",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 5,
+        "category": "Investment Scam",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 6,
+        "category": "Legitimate Bank Alert",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 7,
+        "category": "Delivery Fee Scam",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 8,
+        "category": "Fake Lottery Scam",
+        "expected": "",
+        "predicted": "API Error",
+        "result": "ERROR",
+        "error": "HTTPConnectionPool(host='127.0.0.1', port=5000): Max retries exceeded with url: /analyze (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+    },
+    {
+        "id": 9,
+        "category": "Password Reset Phishing",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 10,
+        "category": "Fake Customer Support",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 11,
+        "category": "Fake Work From Home Offer",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 12,
+        "category": "Fake KYC Update",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 13,
+        "category": "Fake Social Media Prize",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 14,
+        "category": "Fake Refund Scam",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 15,
+        "category": "Fake Tech Support",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 16,
+        "category": "Fake Scholarship",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 17,
+        "category": "Fake Account Recovery",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 18,
+        "category": "Suspicious Cryptocurrency Offer",
+        "expected": "",
+        "predicted": "Likely Phishing",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 19,
+        "category": "Normal School Notice",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 20,
+        "category": "Normal Payment Receipt",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 21,
+        "category": "Normal Delivery Update",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 22,
+        "category": "Normal Interview Invitation",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 23,
+        "category": "Normal Bank Transaction Alert",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 24,
+        "category": "Normal Password Reminder",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 25,
+        "category": "Normal Event Registration",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 26,
+        "category": "Normal Subscription Renewal",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 27,
+        "category": "Normal Appointment Reminder",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 28,
+        "category": "Normal Job Application Update",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 29,
+        "category": "Normal Order Dispatch",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    },
+    {
+        "id": 30,
+        "category": "Normal Service Notification",
+        "expected": "",
+        "predicted": "No Known Threat Found",
+        "result": "FAIL",
+        "error": ""
+    }
+]
